@@ -1,0 +1,460 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--bg-void);
+  display: flex;
+  align-items: flex-end;
+}
+
+/* ============================================================
+   VIDEO LAYERS
+   ============================================================ */
+.videoLayer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-bg);
+  overflow: hidden;
+}
+
+.bgVideo {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  filter: blur(38px) saturate(1.15) brightness(0.55);
+  transform: scale(1.1);
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-cinematic);
+}
+
+.fgVideoWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-cinematic);
+}
+
+.videoReady .bgVideo,
+.videoReady .fgVideo {
+  opacity: 1;
+}
+
+.videoReady .bgVideo {
+  opacity: 0.55;
+}
+
+.fallbackGradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 25%, rgba(255, 140, 66, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 75% 70%, rgba(59, 130, 246, 0.22) 0%, transparent 60%),
+    linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-void) 100%);
+}
+
+/* ============================================================
+   GRADIENT OVERLAYS — cinematic vignette + color wash
+   ============================================================ */
+.gradientOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 10, 0.35) 0%, rgba(5, 7, 10, 0.15) 28%, rgba(5, 7, 10, 0.55) 68%, rgba(5, 7, 10, 0.96) 100%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(5, 7, 10, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, var(--orange-glow) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 20%, var(--blue-glow) 0%, transparent 55%);
+}
+
+.filmGrain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   LOADING SWEEP (signature signal-trace as load sequence)
+   ============================================================ */
+.loadSweep {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--bg-void);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  transition: opacity 0.8s var(--ease-cinematic), visibility 0.8s;
+}
+
+.loadSweep[data-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loadLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.loadTrack {
+  position: relative;
+  width: min(280px, 60vw);
+  height: 1px;
+  background: var(--border-mist);
+  overflow: hidden;
+}
+
+.loadTrack::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--orange-warm), var(--blue-monitor), transparent);
+  animation: load-scan 1.3s ease-in-out infinite;
+}
+
+@keyframes load-scan {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+.content {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  padding: 0 var(--container-pad) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tagline {
+  opacity: 0;
+}
+
+.nameBlock {
+  margin: var(--space-2) 0;
+  line-height: 0.92;
+}
+
+.nameLine {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  letter-spacing: -0.01em;
+  color: var(--ink-white);
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+.nameLineInner {
+  display: block;
+  transform: translateY(110%);
+}
+
+.nameLine.accent .nameLineInner {
+  background: linear-gradient(95deg, var(--orange-warm) 0%, #ffb077 45%, var(--blue-monitor) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.roleBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  opacity: 0;
+}
+
+.roleHeadline {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  letter-spacing: 0.08em;
+  color: var(--ink-white);
+  text-transform: uppercase;
+}
+
+.roleSub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.description {
+  max-width: 540px;
+  font-size: var(--fs-body-lg);
+  color: var(--ink-soft);
+  line-height: 1.6;
+  opacity: 0;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  opacity: 0;
+}
+
+.ctaPrimary,
+.ctaSecondary,
+.ctaGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.9rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform var(--dur-fast) var(--ease-signal), box-shadow var(--dur-fast) var(--ease-signal), background var(--dur-fast) var(--ease-signal), border-color var(--dur-fast) var(--ease-signal);
+  white-space: nowrap;
+}
+
+.ctaPrimary {
+  background: linear-gradient(95deg, var(--orange-warm), var(--orange-warm-dim));
+  color: #100a06;
+  box-shadow: 0 8px 30px -8px var(--orange-glow);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px -6px var(--orange-glow);
+}
+
+.ctaSecondary,
+.ctaGhost {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-mist-strong);
+  color: var(--ink-white);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ctaSecondary:hover,
+.ctaGhost:hover {
+  border-color: var(--blue-monitor);
+  background: rgba(59, 130, 246, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   VIDEO CONTROLS — glassmorphism
+   ============================================================ */
+.mediaControls {
+  position: absolute;
+  bottom: var(--space-5);
+  right: var(--container-pad);
+  z-index: var(--z-content);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.controlBtn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-mist-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink-white);
+  transition: border-color var(--dur-fast) var(--ease-signal), transform var(--dur-fast) var(--ease-signal), background var(--dur-fast) var(--ease-signal);
+}
+
+.controlBtn:hover {
+  border-color: var(--orange-warm);
+  background: rgba(255, 140, 66, 0.14);
+  transform: translateY(-2px);
+}
+
+.controlBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ============================================================
+   TAP FOR SOUND prompt
+   ============================================================ */
+.tapForSound {
+  position: absolute;
+  bottom: calc(var(--space-5) + 58px);
+  right: var(--container-pad);
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.55rem 1rem 0.55rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-mist-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  animation: tap-pulse 2.4s ease-in-out infinite;
+}
+
+.tapForSound[data-hidden="true"] {
+  display: none;
+}
+
+.tapForSoundDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-warm);
+  box-shadow: 0 0 10px 2px var(--orange-glow);
+}
+
+@keyframes tap-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ============================================================
+   SCROLL CUE
+   ============================================================ */
+.scrollCue {
+  position: absolute;
+  left: var(--container-pad);
+  bottom: var(--space-5);
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, var(--orange-warm), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ink-white);
+  animation: scroll-drip 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-drip {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 720px) {
+  .hero {
+    align-items: flex-end;
+  }
+
+  .fgVideo {
+    object-position: center 22%;
+  }
+
+  .mediaControls {
+    bottom: var(--space-4);
+  }
+
+  .tapForSound {
+    bottom: calc(var(--space-4) + 54px);
+    font-size: 0.62rem;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+
+  .content {
+    padding-bottom: var(--space-5);
+  }
+
+  .ctaRow {
+    width: 100%;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary,
+  .ctaGhost {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapForSound,
+  .loadTrack::after,
+  .scrollLine::after {
+    animation: none;
+  }
+}

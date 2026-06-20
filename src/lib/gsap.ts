@@ -1,0 +1,17 @@
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+let registered = false;
+
+/** Registers GSAP plugins exactly once, safe to call from any client component. */
+export function getGsap() {
+  if (typeof window !== "undefined" && !registered) {
+    gsap.registerPlugin(ScrollTrigger);
+    registered = true;
+  }
+  return gsap;
+}
+
+export { ScrollTrigger };

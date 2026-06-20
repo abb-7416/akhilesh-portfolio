@@ -1,0 +1,131 @@
+.experience {
+  position: relative;
+  background: var(--bg-deep);
+}
+
+.header {
+  margin-bottom: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.spine {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--orange-warm) 0%, var(--blue-monitor) 100%);
+  opacity: 0.4;
+}
+
+.item {
+  position: relative;
+  padding: var(--space-4) 0 var(--space-4) var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-mist);
+}
+
+.item:first-child {
+  padding-top: 0;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.node {
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 2px solid var(--orange-warm);
+  box-shadow: 0 0 0 4px var(--bg-deep), 0 0 14px 2px var(--orange-glow);
+}
+
+.item:nth-child(even) .node {
+  border-color: var(--blue-monitor);
+  box-shadow: 0 0 0 4px var(--bg-deep), 0 0 14px 2px var(--blue-glow);
+}
+
+.itemTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  text-transform: uppercase;
+  color: var(--ink-white);
+  letter-spacing: -0.005em;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.company {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--orange-warm);
+  letter-spacing: 0.02em;
+}
+
+.summary {
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-top: 0.3rem;
+}
+
+.points {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.point {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+
+.point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue-monitor);
+}
+
+@media (min-width: 720px) {
+  .item {
+    padding-left: var(--space-7);
+  }
+}

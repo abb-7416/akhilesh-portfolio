@@ -1,0 +1,81 @@
+/* ============================================================
+   DESIGN TOKENS — Kakarla Akhilesh Portfolio
+   Dark cinematic / signal-data aesthetic
+   ============================================================ */
+
+:root {
+  /* ---- Color: surfaces ---- */
+  --bg-void: #05070a;
+  --bg-deep: #07090d;
+  --surface-graphite: #14171c;
+  --surface-graphite-soft: #1a1e24;
+  --surface-glass: rgba(20, 23, 28, 0.55);
+  --border-mist: rgba(255, 255, 255, 0.08);
+  --border-mist-strong: rgba(255, 255, 255, 0.14);
+
+  /* ---- Color: signal ---- */
+  --orange-warm: #ff8c42;
+  --orange-warm-dim: #c8682c;
+  --orange-glow: rgba(255, 140, 66, 0.35);
+  --blue-monitor: #3b82f6;
+  --blue-glow: rgba(59, 130, 246, 0.35);
+
+  /* ---- Color: text ---- */
+  --ink-white: #f5f3ef;
+  --ink-soft: rgba(245, 243, 239, 0.72);
+  --ink-faint: rgba(245, 243, 239, 0.46);
+  --ink-ghost: rgba(245, 243, 239, 0.22);
+
+  /* ---- Type families ---- */
+  --font-display: var(--font-archivo-black), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "IBM Plex Mono", "SF Mono", Menlo, monospace;
+
+  /* ---- Type scale ---- */
+  --fs-hero: clamp(3.4rem, 11vw, 9.5rem);
+  --fs-h1: clamp(2.4rem, 5.4vw, 4.4rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.7rem);
+  --fs-body-lg: clamp(1.05rem, 1.4vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6.5rem;
+  --space-8: 10rem;
+
+  /* ---- Layout ---- */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 5vw, 4rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-signal: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.25s;
+  --dur-base: 0.55s;
+  --dur-slow: 1.1s;
+
+  /* ---- Z-index scale ---- */
+  --z-bg: 0;
+  --z-particles: 5;
+  --z-content: 10;
+  --z-nav: 50;
+  --z-overlay: 100;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Site is intentionally dark-only per brief; kept for forced-colors fallback */
+  }
+}

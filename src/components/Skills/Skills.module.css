@@ -1,0 +1,92 @@
+.skills {
+  position: relative;
+  background: var(--bg-void);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.groupLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.groupLabel::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-mist);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-mist-strong);
+  background: var(--surface-graphite);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  transition: border-color var(--dur-fast) var(--ease-signal), color var(--dur-fast) var(--ease-signal), transform var(--dur-fast) var(--ease-signal), box-shadow var(--dur-fast) var(--ease-signal);
+}
+
+.chip:hover {
+  color: var(--ink-white);
+  transform: translateY(-3px);
+}
+
+.chip[data-tone="orange"]:hover {
+  border-color: var(--orange-warm);
+  box-shadow: 0 10px 26px -10px var(--orange-glow);
+}
+
+.chip[data-tone="blue"]:hover {
+  border-color: var(--blue-monitor);
+  box-shadow: 0 10px 26px -10px var(--blue-glow);
+}
+
+.chipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chip[data-tone="orange"] .chipDot {
+  background: var(--orange-warm);
+}
+
+.chip[data-tone="blue"] .chipDot {
+  background: var(--blue-monitor);
+}
